@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Maio Amarelo — Segurança no Trânsito</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Fundo animado com ícones de trânsito -->
+  <div class="fundo-animado">
+    <svg class="icone-fundo icone1" width="90" height="90" viewBox="0 0 64 64" fill="none">
+      <rect x="22" y="8" width="20" height="48" rx="6" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="20" r="5" stroke="#ff4444" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="32" r="5" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="44" r="5" stroke="#44bb44" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="icone-fundo icone2" width="110" height="110" viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="30" width="48" height="16" rx="4" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <path d="M14 30 L20 18 H44 L50 30" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <circle cx="18" cy="46" r="5" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <circle cx="46" cy="46" r="5" stroke="#ffcc00" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="icone-fundo icone3" width="80" height="80" viewBox="0 0 64 64" fill="none">
+      <polygon points="24,8 40,8 56,24 56,40 40,56 24,56 8,40 8,24" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <line x1="32" y1="22" x2="32" y2="38" stroke="#ffcc00" stroke-width="3"/>
+      <circle cx="32" cy="46" r="2.5" fill="#ffcc00"/>
+    </svg>
+    <svg class="icone-fundo icone4" width="100" height="100" viewBox="0 0 64 64" fill="none">
+      <path d="M12 38 Q12 16 32 14 Q52 16 52 38 Z" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <path d="M10 38 Q10 42 32 44 Q54 42 54 38" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <line x1="18" y1="44" x2="46" y2="44" stroke="#ffcc00" stroke-width="2"/>
+    </svg>
+    <svg class="icone-fundo icone5" width="100" height="100" viewBox="0 0 64 64" fill="none">
+      <rect x="20" y="8" width="24" height="48" rx="2" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <line x1="32" y1="14" x2="32" y2="22" stroke="#ffcc00" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="32" y1="30" x2="32" y2="38" stroke="#ffcc00" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="32" y1="46" x2="32" y2="54" stroke="#ffcc00" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <svg class="icone-fundo icone6" width="100" height="100" viewBox="0 0 64 64" fill="none">
+      <circle cx="18" cy="42" r="10" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <circle cx="46" cy="42" r="10" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <path d="M18 42 L28 22 L40 22 L46 42" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <line x1="28" y1="22" x2="32" y2="36" stroke="#ffcc00" stroke-width="2"/>
+    </svg>
+    <svg class="icone-fundo icone7" width="80" height="80" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="18" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="32" r="6" stroke="#ffcc00" stroke-width="2" fill="none"/>
+      <line x1="32" y1="8" x2="32" y2="14" stroke="#ffcc00" stroke-width="2"/>
+      <line x1="32" y1="50" x2="32" y2="56" stroke="#ffcc00" stroke-width="2"/>
+      <line x1="8" y1="32" x2="14" y2="32" stroke="#ffcc00" stroke-width="2"/>
+      <line x1="50" y1="32" x2="56" y2="32" stroke="#ffcc00" stroke-width="2"/>
+    </svg>
+    <svg class="icone-fundo icone8" width="70" height="70" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="14" r="6" stroke="#ffe066" stroke-width="2" fill="none"/>
+      <line x1="32" y1="20" x2="32" y2="40" stroke="#ffcc00" stroke-width="2"/>
+      <path d="M32 28 L22 36" stroke="#ffe066" stroke-width="2"/>
+      <path d="M32 28 L42 36" stroke="#ffe066" stroke-width="2"/>
+      <path d="M32 40 L24 54" stroke="#ffcc00" stroke-width="2"/>
+      <path d="M32 40 L40 54" stroke="#ffcc00" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div id="alerta" class="oculto"></div>
+
+  <!-- ═══ TELA INICIAL ═══ -->
+  <div id="tela-inicial" class="tela">
+    <div class="logo-maio">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#ffcc00" opacity="0.12"/>
+        <polygon points="32,6 60,58 4,58" stroke="#ffcc00" stroke-width="2.5" fill="none"/>
+        <line x1="32" y1="24" x2="32" y2="40" stroke="#ffcc00" stroke-width="3"/>
+        <circle cx="32" cy="50" r="2.5" fill="#ffcc00"/>
+      </svg>
+    </div>
+    <h1>Quiz Maio Amarelo</h1>
+    <p class="subtitulo">Segurança no Trânsito — Salve Vidas!</p>
+    <button onclick="mostrarCadastro()"><i class="fas fa-play"></i> Iniciar Quiz</button>
+    <button class="btn-dica" onclick="mostrarCuriosidade()"><i class="fas fa-lightbulb"></i> Curiosidades de Trânsito</button>
+    <button class="btn-secundario" onclick="mostrarHistorico()"><i class="fas fa-history"></i> Histórico</button>
+  </div>
+
+  <!-- ═══ TELA CADASTRO ═══ -->
+  <div id="tela-cadastro" class="tela oculto">
+    <h2><i class="fas fa-user-plus"></i> Cadastro</h2>
+    <input id="nome"  type="text" placeholder="Seu nome completo">
+    <input id="curso" type="text" placeholder="Seu curso (ex: Técnico em Informática)">
+    <button onclick="iniciarComCadastro()">Próximo <i class="fas fa-arrow-right"></i></button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+  </div>
+
+  <!-- ═══ TELA TIPO ═══ -->
+  <div id="tela-tipo-pergunta" class="tela oculto">
+    <h2>Escolha o Tipo</h2>
+    <select id="tipo-pergunta">
+      <option value="multipla">Múltipla Escolha</option>
+      <option value="verdadeiro-falso">Verdadeiro ou Falso</option>
+    </select>
+    <button onclick="iniciarQuiz()"><i class="fas fa-flag-checkered"></i> Iniciar Quiz</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+  </div>
+
+  <!-- ═══ TELA QUIZ ═══ -->
+  <div id="tela-quiz" class="tela oculto">
+    <div id="usuario-info"></div>
+    <div id="progresso-barra">
+      <div id="progresso-barra-preenchido"></div>
+    </div>
+    <div id="progresso"></div>
+    <div id="icone-pergunta"></div>
+    <h2 id="pergunta"></h2>
+    <div id="opcoes"></div>
+    <div id="feedback-explicacao" class="oculto"></div>
+    <button id="btn-pular" onclick="pularPergunta()">Pular Pergunta (3)</button>
+  </div>
+
+  <!-- ═══ TELA RESULTADO ═══ -->
+  <div id="tela-resultado" class="tela oculto">
+    <div class="icone-resultado">🚦</div>
+    <h2>Resultado</h2>
+    <p id="resultado-usuario" class="resultado-usuario"></p>
+    <p id="mensagem-final"></p>
+    <p id="pontuacao-final"></p>
+    <button onclick="reiniciar()"><i class="fas fa-redo"></i> Jogar Novamente</button>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar ao Início</button>
+  </div>
+
+  <!-- ═══ TELA CURIOSIDADES INTERATIVAS ═══ -->
+  <div id="tela-curiosidade" class="tela oculto">
+    <h2><i class="fas fa-lightbulb"></i> Curiosidades de Trânsito</h2>
+
+    <div id="curiosidade-card" class="curiosidade-card curiosidade-anim">
+      <div id="curiosidade-icone" class="curiosidade-icone"></div>
+      <div id="curiosidade-titulo" class="curiosidade-titulo"></div>
+      <div id="curiosidade-texto" class="curiosidade-texto"></div>
+    </div>
+
+    <div id="curiosidade-dots" class="curiosidade-dots"></div>
+    <div id="curiosidade-contador" class="curiosidade-contador"></div>
+
+    <div class="curiosidade-nav">
+      <button class="btn-nav" onclick="curiosidadeAnterior()"><i class="fas fa-chevron-left"></i> Anterior</button>
+      <button class="btn-nav" onclick="curiosidadeProxima()">Próxima <i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+  </div>
+
+  <!-- ═══ TELA HISTÓRICO ═══ -->
+  <div id="tela-historico" class="tela oculto">
+    <h2><i class="fas fa-history"></i> Histórico</h2>
+    <ul id="lista-historico"></ul>
+    <button class="btn-secundario" onclick="voltarInicio()">Voltar</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
